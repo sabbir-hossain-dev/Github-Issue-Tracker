@@ -3,9 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>GitHub Issues Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+</html>
+    <div class="login-container">
+        <div class="logo">
+            <img src="assets/github-logo.png" alt="GitHub Logo">
+        </div>
+
+        <h2>GitHub Issues Tracker</h2>
+        <p class="subtitle">Sign in to manage your issues</p>
+
+<!---- Login Form ---->
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">User ID</label>
+                <input type="text" id="username" placeholder="Enter your user id: admin">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Enter password: admin123">
+                    <span id="togglePassword">👀</span>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+
+            <p id="errorMessage" class="error"></p>
+        </form>
+
+    </div>
+         <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Card */
+.login-container {
+    width: 420px;
+    background: white;
+    padding: 35px;
+
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Logo */
+.logo img {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+/* Subtitle */
+.subtitle {
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Input */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Password wrapper */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper span {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+
+    cursor: pointer;
+}
+
+/* Button */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: linear-gradient(90deg,#5f00ff,#7b00ff);
+    color: white;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+/* Error */
+.error {
+    margin-top: 10px;
+    color: red;
+    font-size: 14px;
+}
