@@ -120,3 +120,8 @@ const response=await fetch(url)
 const data=await response.json()
 displayIssues(data.data)
 })
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    searchBtn.click()
+  }
+})

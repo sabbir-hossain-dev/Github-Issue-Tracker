@@ -24,6 +24,8 @@ body {
   align-items: center;
   gap: 10px;
   font-weight: bold;
+  text-decoration: none;
+  color: black; 
 }
 
 .logo img {
@@ -168,7 +170,7 @@ body {
 }
 
 /*----Top border colour by status----*/
-.issue-card.open   { border-top: 4px solid #10b981; }
+.issue-card.open   { border-top: 4px solid #0ce790; }
 .issue-card.closed { border-top: 4px solid #A855F7; }
 
 /*----Top Row (icon + priority)----*/
@@ -221,7 +223,7 @@ body {
 
 .bug         { background: #fee2e2; color: #dc2626; }
 .help        { background: #fef3c7; color: #d97706; }
-.enhancement { background: #d1fae5; color: #059669; }
+.enhancement { background: #d1fae5; color: #0cb188; }
 
 /*----Footer (meta info)----*/
 .issue-footer {
