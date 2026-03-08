@@ -231,3 +231,11 @@ body {
   color: #6b7280;
   margin-top: 10px;
 }
+.issue-footer .meta {
+  display: flex;
+  gap: 12px;
+}
+.issue-footer .meta img {
+  width: 14px;
+  border-radius: 50%;
+}
