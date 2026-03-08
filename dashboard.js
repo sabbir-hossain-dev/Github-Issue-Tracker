@@ -6,12 +6,15 @@ const issueCount  = document.getElementById("issueCount")
 const searchInput = document.getElementById("searchInput")
 const searchBtn   = document.getElementById("searchBtn")
 const tabs        = document.querySelectorAll(".tab")
+const loader      = document.getElementById("loader")
 
 //All issues stored here after first load
 let allIssues = []
 
 //Load all the issues on the page load
 async function loadIssues() {
+  loader.style.display = "block"
+
   try {
     const response = await fetch(API_BASE)
     const data     = await response.json()
@@ -22,6 +25,7 @@ async function loadIssues() {
   } catch (err) {
     console.error("Failed to load issues:", err)
   }
+  loader.style.display = "none" 
 }
 
 loadIssues()
