@@ -55,7 +55,62 @@
 <div id="loader" class="loader"></div>
 <div id="issueList" class="issue-list"></div>
 
-  <script src="dashboard.js"></script>
+<!----Issue Modal---->
+<div id="issueModal" class="modal">
+  <div class="modal-content">
+
+    <span id="closeModal">&times;</span>
+
+    <div class="modal-header">
+
+      <div class="modal-status">
+        <span id="modalState" class="state"></span>
+      </div>
+
+      <h2 id="modalTitle"></h2>
+
+      <div class="issue-meta-line">
+        <span id="modalOpenState"></span>
+        <span> • </span>
+        <span id="modalOpenedBy"></span>
+        <span> • </span>
+        <span id="modalOpenDate"></span>
+      </div>
+
+      <div class="modal-badges">
+        <span id="modalTag1" class="tag bug">BUG</span>
+        <span id="modalTag2" class="tag help">HELP WANTED</span>
+      </div>
+
+    </div>
+
+    <p id="modalDesc" class="modal-desc"></p>
+
+    <div class="modal-meta">
+
+      <div class="assignee">
+        <span>Assignee:</span>
+        <strong id="modalAuthor"></strong>
+      </div>
+
+      <div class="priority-box">
+        <span>Priority:</span>
+        <span id="modalPriority" class="priority-badge"></span>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <span id="modalCreated"></span>
+      <span id="modalUpdated"></span>
+    </div>
+
+    <button id="closeBtn">Close</button>
+
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
 
 </body>
 </html>

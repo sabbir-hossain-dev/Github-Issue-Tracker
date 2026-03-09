@@ -43,7 +43,7 @@ function displayIssues(issueArray) {
   })
 }
 
-//Build a singlar issue card element
+//Build a single issue card element
 function createIssueCard(issue) {
 
 //Pick a random priority label
@@ -90,6 +90,9 @@ function createIssueCard(issue) {
       <span>Updated: ${updatedDate}</span>
     </div>
   `
+   card.addEventListener("click", () => {
+    loadSingleIssue(issue.id)
+   })
 
   return card
 }
@@ -129,3 +132,47 @@ searchInput.addEventListener("keydown", (event) => {
     searchBtn.click()
   }
 })
+
+async function loadSingleIssue(id) {
+  const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`
+  const res = await fetch(url)
+  const data = await res.json()
+  const issue = data.data
+
+  const priorityColors = {
+    high: "#ef4444",
+    medium: "#f59e0b",
+    low: "#6b7280"
+  }
+
+  const formattedDate = (dateStr) =>
+    new Date(dateStr).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    })
+
+  document.getElementById("modalState").textContent = issue.status
+  document.getElementById("modalTitle").textContent = issue.title
+  document.getElementById("modalDesc").textContent = issue.description
+  document.getElementById("modalAuthor").textContent = "Author: " + issue.author
+  document.getElementById("modalCreated").textContent = "Created: " + formattedDate(issue.createdAt)
+  document.getElementById("modalUpdated").textContent = "Updated: " + formattedDate(issue.updatedAt)
+
+  const priorityEl = document.getElementById("modalPriority")
+  priorityEl.textContent = issue.priority
+  priorityEl.style.background = priorityColors[issue.priority] ?? "#6b7280"
+
+  document.getElementById("modalOpenState").textContent = issue.status === "open" ? "Opened" : "Closed"
+  document.getElementById("modalOpenedBy").textContent = "Opened by " + issue.author
+  document.getElementById("modalOpenDate").textContent = formattedDate(issue.createdAt)
+
+  document.getElementById("issueModal").style.display = "flex"
+}
+
+const closeModal = () => {
+  document.getElementById("issueModal").style.display = "none"
+}
+
+document.getElementById("closeModal").onclick = closeModal
+document.getElementById("closeBtn").onclick = closeModal
