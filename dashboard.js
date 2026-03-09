@@ -7,6 +7,7 @@ const searchInput = document.getElementById("searchInput")
 const searchBtn   = document.getElementById("searchBtn")
 const tabs        = document.querySelectorAll(".tab")
 const loader      = document.getElementById("loader")
+const logoutBtn   = document.getElementById("logoutBtn")
 
 //All issues stored here after first load
 let allIssues = []
@@ -133,6 +134,7 @@ searchInput.addEventListener("keydown", (event) => {
   }
 })
 
+//Load and show single issue details in the modal
 async function loadSingleIssue(id) {
   const url = `https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`
   const res = await fetch(url)
@@ -144,7 +146,7 @@ async function loadSingleIssue(id) {
     medium: "#f59e0b",
     low: "#6b7280"
   }
-
+//Format date to a readable format
   const formattedDate = (dateStr) =>
     new Date(dateStr).toLocaleDateString("en-GB", {
       day: "numeric",
@@ -152,6 +154,7 @@ async function loadSingleIssue(id) {
       year: "numeric"
     })
 
+//Populate the modal with issue details
   document.getElementById("modalState").textContent = issue.status
   document.getElementById("modalTitle").textContent = issue.title
   document.getElementById("modalDesc").textContent = issue.description
@@ -159,10 +162,12 @@ async function loadSingleIssue(id) {
   document.getElementById("modalCreated").textContent = "Created: " + formattedDate(issue.createdAt)
   document.getElementById("modalUpdated").textContent = "Updated: " + formattedDate(issue.updatedAt)
 
+  //Set priority label and color
   const priorityEl = document.getElementById("modalPriority")
   priorityEl.textContent = issue.priority
   priorityEl.style.background = priorityColors[issue.priority] ?? "#6b7280"
 
+  //Set status color
   document.getElementById("modalOpenState").textContent = issue.status === "open" ? "Opened" : "Closed"
   document.getElementById("modalOpenedBy").textContent = "Opened by " + issue.author
   document.getElementById("modalOpenDate").textContent = formattedDate(issue.createdAt)
@@ -174,5 +179,12 @@ const closeModal = () => {
   document.getElementById("issueModal").style.display = "none"
 }
 
+//Close modal when clicking on close button or outside the modal content
 document.getElementById("closeModal").onclick = closeModal
 document.getElementById("closeBtn").onclick = closeModal
+
+//Logout functionality - clear token and redirect to login page
+logoutBtn.addEventListener("click", () => {
+  localStorage.removeItem("token")
+  window.location.href = "index.html"
+})

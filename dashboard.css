@@ -386,3 +386,18 @@ body {
 #closeBtn:hover {
   background: #3a00cc;
 }
+
+/*Logout Button*/
+.logout-btn{
+  padding:8px 14px;
+  background:#ef4444;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.logout-btn:hover{
+  background:#dc2626;
+}
